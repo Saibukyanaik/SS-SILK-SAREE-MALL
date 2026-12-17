@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Discover exquisite silk, bridal and designer sarees at SS Silk & Saree Mall.">
+  <title>SS Silk & Saree Mall | Draped in Tradition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--wine:#641b2b;--wine-dark:#3b101b;--gold:#b88a4b;--cream:#f8f3eb;--ink:#241b18;--muted:#766b64}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--cream);color:var(--ink);font-family:"DM Sans",sans-serif}
+    a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
+    .announcement{background:var(--wine-dark);color:#f8ead8;text-align:center;padding:9px 14px;font-size:11px;letter-spacing:2px;text-transform:uppercase}
+    header{position:sticky;top:0;z-index:20;background:#fbf8f2ed;backdrop-filter:blur(12px);border-bottom:1px solid #e9dfd2}
+    .nav{max-width:1240px;margin:auto;min-height:82px;padding:12px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px}.brand-mark{width:43px;height:43px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--wine);font-family:"Playfair Display";font-size:20px}
+    .brand-name{font:600 19px "Playfair Display";letter-spacing:1px;color:var(--wine)}.brand-sub{font-size:9px;letter-spacing:3px;color:var(--muted);margin-top:3px}
+    .links{display:flex;gap:28px;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}.links a:hover{color:var(--gold)}
+    .nav-actions{display:flex;align-items:center;gap:16px}.icon-btn{border:0;background:none;color:var(--wine);font-size:19px;position:relative}
+    .cart-count{position:absolute;top:-7px;right:-9px;background:var(--gold);color:white;font-size:9px;border-radius:50%;min-width:16px;height:16px;display:grid;place-items:center}
+    .menu-toggle{display:none}
+    .hero{max-width:1440px;margin:auto;min-height:610px;display:grid;grid-template-columns: .88fr 1.12fr;background:#eee2d5;overflow:hidden}
+    .hero-copy{padding:90px clamp(28px,7vw,105px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;position:relative}
+    .eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700}
+    h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}
+    h1{font-size:clamp(43px,5vw,72px);line-height:1.08;margin:22px 0;color:var(--wine-dark)}
+    .hero-copy p{color:#675b54;line-height:1.9;max-width:390px;font-size:14px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;background:var(--wine);color:white;border:1px solid var(--wine);font-size:11px;letter-spacing:1.5px;text-transform:uppercase;transition:.3s}
+    .btn:hover{background:var(--wine-dark);transform:translateY(-2px)}.btn-outline{background:transparent;color:var(--wine);margin-left:8px}
+    .hero-photo{position:relative;min-height:610px;overflow:hidden}.hero-photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0;animation:reveal 1.2s ease both}
+    .hero-photo:after{content:"";position:absolute;inset:18px;border:1px solid #fff8;pointer-events:none}
+    .hero-note{position:absolute;z-index:2;bottom:42px;left:42px;background:#fbf7f0e8;padding:17px 22px;color:var(--wine);font:italic 18px "Playfair Display"}
+    @keyframes reveal{from{transform:scale(1.08);opacity:.65}to{transform:scale(1);opacity:1}}
+    .trust-strip{display:grid;grid-template-columns:repeat(3,1fr);max-width:1100px;margin:0 auto;padding:27px 20px;border-bottom:1px solid #e7dbce;text-align:center}
+    .trust-strip div{font-size:11px;letter-spacing:1px;color:var(--muted)}.trust-strip strong{display:block;color:var(--wine);font:500 16px "Playfair Display";margin-bottom:5px}
+    section{max-width:1240px;margin:auto;padding:82px 28px}.section-head{text-align:center;margin-bottom:38px}.section-head h2{font-size:clamp(32px,4vw,46px);color:var(--wine-dark);margin:12px 0}.section-head p{font-size:13px;color:var(--muted)}
+    .categories{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.category{position:relative;height:310px;overflow:hidden;background:#ddd}.category img{width:100%;height:100%;object-fit:cover;transition:transform .7s}.category:hover img{transform:scale(1.07)}
+    .category:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#170b0bd9)}.category-label{position:absolute;z-index:2;bottom:22px;left:20px;color:white}.category-label small{letter-spacing:2px;font-size:9px;text-transform:uppercase}.category-label h3{font-size:25px;margin:5px 0}
+    .shop-section{background:#f0e8dd;max-width:none}.shop-inner{max-width:1240px;margin:auto;padding:0 28px}.shop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #d9cbbb;background:transparent;padding:9px 14px;color:var(--muted);font-size:11px}.filter.active,.filter:hover{background:var(--wine);color:white;border-color:var(--wine)}
+    .search{padding:10px 12px;border:1px solid #d9cbbb;background:#fffaf4;min-width:190px;outline:none}
+    .products{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.product{background:#fbf8f2;position:relative}.product-img{height:330px;overflow:hidden;position:relative;background:#e5d9ca}.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.product:hover .product-img img{transform:scale(1.05)}
+    .tag{position:absolute;top:13px;left:13px;background:#f7eee2;color:var(--wine);padding:6px 9px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+    .product-info{padding:17px}.product-info h3{font-size:19px;margin:0 0 7px}.product-meta{color:var(--muted);font-size:11px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:14px}.price{font-weight:700;color:var(--wine)}.add{border:1px solid var(--wine);background:transparent;color:var(--wine);padding:8px 11px;font-size:10px;text-transform:uppercase;letter-spacing:1px}.add:hover{background:var(--wine);color:white}
+    .story{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}.story-image{height:470px;overflow:hidden}.story-image img{width:100%;height:100%;object-fit:cover}.story-copy h2{font-size:43px;color:var(--wine-dark);line-height:1.15}.story-copy p{color:var(--muted);font-size:14px;line-height:2}.story-copy .btn{margin-top:15px}
+    .newsletter{background:var(--wine-dark);color:#fff3e5;text-align:center;padding:65px 20px}.newsletter h2{font-size:36px;margin:0 0 10px}.newsletter p{font-size:12px;color:#ddc9b7}.newsletter form{display:flex;max-width:430px;margin:25px auto 0}.newsletter input{flex:1;min-width:0;padding:14px;border:0;outline:0}.newsletter button{border:1px solid var(--gold);background:var(--gold);color:white;padding:0 20px;font-size:10px;letter-spacing:1px}
+    footer{background:#241317;color:#e9d9c8;padding:38px 28px}.footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-inner p{font-size:11px;color:#bba99c}.footer-links{display:flex;gap:20px;font-size:11px}
+    .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--wine-dark);color:white;padding:13px 20px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+    @media(max-width:900px){.links{gap:14px}.hero{grid-template-columns:1fr 1fr}.hero-copy{padding:55px 30px}.categories,.products{grid-template-columns:repeat(2,1fr)}.product-img{height:360px}.story{gap:30px}}
+    @media(max-width:650px){.nav{padding:12px 18px}.menu-toggle{display:block}.links{display:none;position:absolute;top:82px;left:0;right:0;background:#fbf8f2;padding:22px;flex-direction:column;border-bottom:1px solid #e9dfd2}.links.open{display:flex}.hero{grid-template-columns:1fr}.hero-copy{padding:60px 26px}.hero-photo{min-height:430px}.trust-strip{gap:15px}.trust-strip div{font-size:9px}.trust-strip strong{font-size:13px}section{padding:60px 18px}.categories{gap:10px}.category{height:230px}.category-label{left:13px;bottom:14px}.category-label h3{font-size:20px}.shop-inner{padding:0 18px}.shop-toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.products{gap:11px}.product-img{height:240px}.product-info{padding:12px}.product-info h3{font-size:16px}.price-row{align-items:flex-start;gap:8px;flex-direction:column}.story{grid-template-columns:1fr}.story-image{height:340px}.story-copy h2{font-size:35px}.newsletter h2{font-size:29px}.footer-inner{flex-direction:column}}
+  </style>
+</head>
+<body>
+  <div class="announcement">A celebration of Indian craftsmanship · Complimentary shipping on orders above ₹2,999</div>
+  <header>
+    <nav class="nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">SS</span>
+        <span><span class="brand-name">SS SILK & SAREE MALL</span><span class="brand-sub">THE ART OF THE SIX YARDS</span></span>
+      </a>
+      <div class="links" id="navLinks">
+        <a href="#">Home</a><a href="#collections">Collections</a><a href="#shop">Shop Sarees</a><a href="#story">Our Story</a><a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="icon-btn" id="searchFocus" aria-label="Search">⌕</button>
+        <button class="icon-btn" aria-label="Shopping bag">♧<span class="cart-count" id="cartCount">0</span></button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">Woven with heritage · Made to be treasured</span>
+        <h1>Six yards.<br>Endless stories.</h1>
+        <p>Discover sarees that bring together the richness of Indian tradition and the grace of modern style. Find the drape that feels like you.</p>
+        <div><a class="btn" href="#shop">Explore collection <span>→</span></a><a class="btn btn-outline" href="#story">Our story</a></div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1400&q=90" alt="Elegant Indian silk saree fashion editorial">
+        <div class="hero-note">Tradition, in every thread.</div>
+      </div>
+    </div>
+
+    <div class="trust-strip">
+      <div><strong>Curated with care</strong>Handpicked collections</div>
+      <div><strong>Crafted in India</strong>Inspired by our heritage</div>
+      <div><strong>A personal touch</strong>Here to help you choose</div>
+    </div>
+
+    <section id="collections" class="reveal">
+      <div class="section-head"><span class="eyebrow">Find your kind of elegance</span><h2>Explore our collections</h2><p>From everyday grace to once-in-a-lifetime celebrations.</p></div>
+      <div class="categories">
+        <a class="category" href="#shop" data-category-link="Silk"><img src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&w=800&q=85" alt="Silk saree collection"><div class="category-label"><small>Rich & timeless</small><h3>Silk Sarees</h3></div></a>
+        <a class="category" href="#shop" data-category-link="Bridal"><img src="https://images.unsplash.com/photo-1583391733956-6c78276477e3?auto=format&fit=crop&w=800&q=85" alt="Bridal saree collection"><div class="category-label"><small>For your special day</small><h3>Bridal Edit</h3></div></a>
+        <a class="category" href="#shop" data-category-link="Designer"><img src="https://images.unsplash.com/photo-1610189012906-4c7b8b2d9e6b?auto=format&fit=crop&w=800&q=85" alt="Designer saree collection"><div class="category-label"><small>Modern expression</small><h3>Designer</h3></div></a>
+        <a class="category" href="#shop" data-category-link="Cotton"><img src="https://images.unsplash.com/photo-1610030469668-8e9f641aaf9a?auto=format&fit=crop&w=800&q=85" alt="Cotton saree collection"><div class="category-label"><small>Light & lovely</small><h3>Cotton Sarees</h3></div></a>
+      </div>
+    </section>
+
+    <div class="shop-section" id="shop">
+      <div class="shop-inner" style="padding-top:75px;padding-bottom:80px">
+        <div class="section-head"><span class="eyebrow">The SS selection</span><h2>Sarees to fall in love with</h2><p>Thoughtfully selected pieces for every moment.</p></div>
+        <div class="shop-toolbar">
+          <div class="filters" id="filters">
+            <button class="filter active" data-filter="All">All sarees</button>
+            <button class="filter" data-filter="Silk">Silk</button>
+            <button class="filter" data-filter="Bridal">Bridal</button>
+            <button class="filter" data-filter="Designer">Designer</button>
+            <button class="filter" data-filter="Cotton">Cotton</button>
+          </div>
+          <input class="search" id="searchInput" type="search" placeholder="Search sarees...">
+        </div>
+        <div class="products" id="productGrid"></div>
+      </div>
+    </div>
+
+    <section id="story" class="story reveal">
+      <div class="story-image"><img src="https://images.unsplash.com/photo-1609357605129-26f69add5d6e?auto=format&fit=crop&w=1000&q=85" alt="Traditional Indian textile craftsmanship"></div>
+      <div class="story-copy"><span class="eyebrow">More than a garment</span><h2>Every weave carries a piece of India.</h2><p>A saree is not simply worn. It is remembered, gifted, celebrated and passed down. At SS Silk & Saree Mall, we bring together beautiful drapes inspired by the colours, crafts and stories of India.</p><p>Whether you are choosing your first saree or adding to a treasured collection, we want every visit to feel personal.</p><a class="btn" href="#shop">Find your saree →</a></div>
+    </section>
+
+    <div class="newsletter" id="contact">
+      <span class="eyebrow">A little note from us</span><h2>Be the first to see what’s new.</h2><p>New collections, festive edits and thoughtful offers — delivered occasionally.</p>
+      <form id="newsletterForm"><input type="email" placeholder="Your email address" required><button type="submit">JOIN US</button></form>
+    </div>
+  </main>
+  <footer><div class="footer-inner"><div><div class="brand-name" style="color:#f2dfc9">SS SILK & SAREE MALL</div><p>Draped in tradition, designed for elegance.</p></div><div class="footer-links"><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#contact">Contact</a></div><p>© <span id="year"></span> SS Silk & Saree Mall. All rights reserved.</p></div></footer>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
