@@ -72,10 +72,6 @@
     .demo-code{display:inline-block;margin-top:8px;padding:6px 10px;background:#f0e8dd;color:var(--wine-dark);font-size:12px;letter-spacing:2px}
     .step-dots{display:flex;justify-content:center;gap:8px;margin-bottom:18px}.step-dots span{width:24px;height:3px;background:#d9cbbb}.step-dots span.on{background:var(--wine)}
 
-    .signout-btn{display:none;background:none;border:1px solid var(--wine);color:var(--wine);padding:8px 12px;font-size:10px;letter-spacing:1px;text-transform:uppercase;white-space:nowrap}
-    .signout-btn:hover{background:var(--wine);color:white}
-    html.unlocked .signout-btn{display:inline-block}
-
     @media(max-width:900px){.links{gap:14px}.hero{grid-template-columns:1fr 1fr}.hero-copy{padding:55px 30px}.categories,.products{grid-template-columns:repeat(2,1fr)}.product-img{height:360px}.story{gap:30px}}
     @media(max-width:650px){.nav{padding:12px 18px}.menu-toggle{display:block}.links{display:none;position:absolute;top:82px;left:0;right:0;background:#fbf8f2;padding:22px;flex-direction:column;border-bottom:1px solid #e9dfd2}.links.open{display:flex}.hero{grid-template-columns:1fr}.hero-copy{padding:60px 26px}.hero-photo{min-height:430px}.trust-strip{gap:15px}.trust-strip div{font-size:9px}.trust-strip strong{font-size:13px}section{padding:60px 18px}.categories{gap:10px}.category{height:230px}.category-label{left:13px;bottom:14px}.category-label h3{font-size:20px}.shop-inner{padding:0 18px}.shop-toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.products{gap:11px}.product-img{height:240px}.product-info{padding:12px}.product-info h3{font-size:16px}.price-row{align-items:flex-start;gap:8px;flex-direction:column}.story{grid-template-columns:1fr}.story-image{height:340px}.story-copy h2{font-size:35px}.newsletter h2{font-size:29px}.footer-inner{flex-direction:column}.auth-card{padding:30px 22px}}
   </style>
@@ -91,7 +87,7 @@
       <div class="brand-mark">SS</div>
       <h2 id="gateTitle">Welcome</h2>
       <p class="lead" id="gateText">Please sign up or sign in to explore the SS Silk &amp; Saree Mall collection.</p>
-      <a class="auth-btn" id="authLink" href="https://ap-south-1bze74h75l.auth.ap-south-1.amazoncognito.com/login/continue?client_id=4fkspmi2bk84blv8dgog54q2gc&redirect_uri=https%3A%2F%2Fss-silk-saree-mall.amplify.app&response_type=code&scope=email+openid+phone" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Sign up / Sign in</a>
+      <a class="auth-btn" id="authLink" href="https://ap-south-1bze74h75l.auth.ap-south-1.amazoncognito.com/login/continue?client_id=1btjhbsb8jitlttb2t2p2mbjdb&redirect_uri=https%3A%2F%2Fss-silk-saree-mall.amplify.app&response_type=code&scope=email+openid+phone" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Sign up / Sign in</a>
       <div class="auth-error" id="authError"></div>
     </div>
   </div>
@@ -109,7 +105,6 @@
       <div class="nav-actions">
         <button class="icon-btn" id="searchFocus" aria-label="Search">⌕</button>
         <button class="icon-btn" aria-label="Shopping bag">♧<span class="cart-count" id="cartCount">0</span></button>
-        <button class="signout-btn" id="signOutBtn" type="button">Sign out</button>
         <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
       </div>
     </nav>
@@ -183,7 +178,7 @@
        which is exchanged for tokens; then the store opens. */
 
     const COGNITO_DOMAIN = "https://ap-south-1bze74h75l.auth.ap-south-1.amazoncognito.com";
-    const CLIENT_ID = "4fkspmi2bk84blv8dgog54q2gc";
+    const CLIENT_ID = "1btjhbsb8jitlttb2t2p2mbjdb";
     const REDIRECT_URI = "https://ss-silk-saree-mall.amplify.app";
 
     const gate = document.getElementById("authGate");
@@ -215,15 +210,7 @@
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: body
       });
-      if (!res.ok) {
-        // Show Cognito's reason (for example invalid_client or invalid_grant) to help debug
-        let reason = "";
-        try {
-          const data = await res.json();
-          reason = data.error_description || data.error || "";
-        } catch (e) { /* body was not JSON */ }
-        throw new Error("Could not complete sign-in (" + res.status + (reason ? ": " + reason : "") + ").");
-      }
+      if (!res.ok) throw new Error("Could not complete sign-in (" + res.status + ").");
       return res.json();
     }
 
@@ -259,19 +246,6 @@
       }
       // Otherwise the gate stays visible with the sign-up / sign-in link
     }
-
-    function signOut() {
-      sessionStorage.removeItem("ssTokens");
-      document.documentElement.classList.remove("unlocked");
-      document.body.classList.add("locked");
-      gate.style.display = "";
-      gateTitle.textContent = "Welcome";
-      gateText.textContent = "You have signed out. Please sign in to continue.";
-      authError.textContent = "";
-      window.scrollTo(0, 0);
-    }
-
-    document.getElementById("signOutBtn").addEventListener("click", signOut);
 
     init();
   </script>
