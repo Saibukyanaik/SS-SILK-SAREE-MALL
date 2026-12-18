@@ -77,58 +77,18 @@
   </style>
   <script>
     // Stay signed in for this browser tab once the OTP is verified.
-    if (sessionStorage.getItem("ssUser")) document.documentElement.classList.add("unlocked");
+    if (sessionStorage.getItem("ssTokens")) document.documentElement.classList.add("unlocked");
   </script>
 </head>
 <body class="locked">
-  <!-- ================= LOGIN / SIGN-UP GATE ================= -->
+  <!-- ================= SIGN-UP / SIGN-IN GATE (AWS Cognito) ================= -->
   <div class="auth-gate" id="authGate">
     <div class="auth-card">
       <div class="brand-mark">SS</div>
-      <div class="step-dots"><span id="dot1" class="on"></span><span id="dot2"></span><span id="dot3"></span></div>
-
-      <!-- Step 1: email -->
-      <div class="auth-step active" id="step1">
-        <h2>Sign up</h2>
-        <p class="lead">Enter your email to create your account or sign in.</p>
-        <form id="emailForm" novalidate>
-          <label for="email">Email address</label>
-          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
-          <button class="auth-btn" type="submit">Continue</button>
-          <div class="auth-error" id="emailError"></div>
-        </form>
-      </div>
-
-      <!-- Step 2: details -->
-      <div class="auth-step" id="step2">
-        <h2>Your details</h2>
-        <p class="lead">Tell us a little about you so we can personalise your experience.</p>
-        <form id="detailsForm" novalidate>
-          <label for="fullName">Full name</label>
-          <input id="fullName" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" required>
-          <label for="age">Age</label>
-          <input id="age" type="number" min="13" max="120" placeholder="e.g. 27" required>
-          <label for="address">Address</label>
-          <textarea id="address" placeholder="House no., street, city, state, PIN code" required></textarea>
-          <button class="auth-btn" type="submit">Send verification code</button>
-          <div class="auth-error" id="detailsError"></div>
-        </form>
-      </div>
-
-      <!-- Step 3: OTP -->
-      <div class="auth-step" id="step3">
-        <h2>Verify your email</h2>
-        <p class="lead">Enter the 6-digit code sent to <strong id="otpEmail"></strong>.</p>
-        <form id="otpForm" novalidate>
-          <input id="otp" class="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="······" autocomplete="one-time-code" required>
-          <button class="auth-btn" type="submit">Verify and open store</button>
-          <div class="auth-error" id="otpError"></div>
-        </form>
-        <div class="auth-note">
-          Didn't get the code? <button class="link-btn" id="resendBtn" type="button">Resend code</button>
-          <br><span id="demoHint"></span>
-        </div>
-      </div>
+      <h2 id="gateTitle">Welcome</h2>
+      <p class="lead" id="gateText">Please sign up or sign in to explore the SS Silk &amp; Saree Mall collection.</p>
+      <a class="auth-btn" id="authLink" href="https://ap-south-1bze74h75l.auth.ap-south-1.amazoncognito.com/login/continue?client_id=4fkspmi2bk84blv8dgog54q2gc&redirect_uri=https%3A%2F%2Fss-silk-saree-mall.amplify.app&response_type=code&scope=email+openid+phone" style="display:block;text-align:center;text-decoration:none;box-sizing:border-box">Sign up / Sign in</a>
+      <div class="auth-error" id="authError"></div>
     </div>
   </div>
 
@@ -212,107 +172,82 @@
 
   <script src="script.js"></script>
   <script>
-    /* ---------- Sign-up / OTP flow ----------
-       DEMO ONLY: the OTP is generated in the browser and shown on screen.
-       For a real site, replace sendOtp() and checkOtp() with calls to your
-       server, which emails the code and verifies it. Never ship the code
-       to the browser in production. */
+    /* ---------- AWS Cognito sign-in ----------
+       Sign-up, email verification (code) and sign-in happen on the Cognito
+       hosted page. After success Cognito redirects back here with ?code=...,
+       which is exchanged for tokens; then the store opens. */
 
-    const OTP_TTL_MS = 5 * 60 * 1000; // code valid for 5 minutes
-    const user = { email: "", fullName: "", age: "", address: "" };
-    let otpCode = "";
-    let otpExpires = 0;
+    const COGNITO_DOMAIN = "https://ap-south-1bze74h75l.auth.ap-south-1.amazoncognito.com";
+    const CLIENT_ID = "4fkspmi2bk84blv8dgog54q2gc";
+    const REDIRECT_URI = "https://ss-silk-saree-mall.amplify.app";
 
-    const $ = id => document.getElementById(id);
-    const gate = $("authGate");
-
-    function showStep(n) {
-      document.querySelectorAll(".auth-step").forEach(s => s.classList.remove("active"));
-      $("step" + n).classList.add("active");
-      [1, 2, 3].forEach(i => $("dot" + i).classList.toggle("on", i <= n));
-    }
-
-    function isValidEmail(v) {
-      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
-    }
-
-    function sendOtp() {
-      otpCode = String(Math.floor(100000 + Math.random() * 900000));
-      otpExpires = Date.now() + OTP_TTL_MS;
-      $("otpEmail").textContent = user.email;
-      $("demoHint").innerHTML = 'Demo code: <span class="demo-code">' + otpCode + '</span>';
-      $("otp").value = "";
-      $("otpError").textContent = "";
-    }
+    const gate = document.getElementById("authGate");
+    const gateTitle = document.getElementById("gateTitle");
+    const gateText = document.getElementById("gateText");
+    const authError = document.getElementById("authError");
 
     function unlockSite() {
-      sessionStorage.setItem("ssUser", JSON.stringify({ email: user.email, fullName: user.fullName }));
       document.documentElement.classList.add("unlocked");
       document.body.classList.remove("locked");
       gate.style.display = "none";
     }
 
-    // Step 1: email
-    $("emailForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const email = $("email").value.trim();
-      if (!isValidEmail(email)) {
-        $("emailError").textContent = "Please enter a valid email address.";
-        return;
-      }
-      user.email = email;
-      $("emailError").textContent = "";
-      showStep(2);
-    });
-
-    // Step 2: name, age, address -> then send OTP
-    $("detailsForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const name = $("fullName").value.trim();
-      const age = Number($("age").value);
-      const address = $("address").value.trim();
-      let error = "";
-      if (name.length < 2) error = "Please enter your full name.";
-      else if (!Number.isInteger(age) || age < 13 || age > 120) error = "Please enter a valid age (13 or older).";
-      else if (address.length < 10) error = "Please enter your full address.";
-      if (error) {
-        $("detailsError").textContent = error;
-        return;
-      }
-      Object.assign(user, { fullName: name, age, address });
-      $("detailsError").textContent = "";
-      sendOtp();
-      showStep(3);
-      $("otp").focus();
-    });
-
-    // Step 3: verify OTP -> open the site
-    $("otpForm").addEventListener("submit", e => {
-      e.preventDefault();
-      const entered = $("otp").value.trim();
-      if (Date.now() > otpExpires) {
-        $("otpError").textContent = "This code has expired. Please resend a new one.";
-        return;
-      }
-      if (entered !== otpCode) {
-        $("otpError").textContent = "Incorrect code. Please try again.";
-        $("otp").value = "";
-        $("otp").focus();
-        return;
-      }
-      unlockSite();
-    });
-
-    $("resendBtn").addEventListener("click", () => {
-      sendOtp();
-      $("otp").focus();
-    });
-
-    // Show the gate only if not already verified in this tab
-    if (sessionStorage.getItem("ssUser")) {
-      document.body.classList.remove("locked");
-      gate.style.display = "none";
+    function showGateError(message) {
+      gateTitle.textContent = "Sign-in problem";
+      gateText.textContent = "Please try signing in again.";
+      authError.textContent = message;
     }
+
+    async function exchangeCodeForTokens(code) {
+      const body = new URLSearchParams({
+        grant_type: "authorization_code",
+        client_id: CLIENT_ID,
+        code: code,
+        redirect_uri: REDIRECT_URI
+      });
+      const res = await fetch(COGNITO_DOMAIN + "/oauth2/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: body
+      });
+      if (!res.ok) throw new Error("Could not complete sign-in (" + res.status + ").");
+      return res.json();
+    }
+
+    async function init() {
+      const params = new URLSearchParams(window.location.search);
+
+      // Cognito sent back an error (for example the user cancelled)
+      if (params.get("error")) {
+        history.replaceState({}, "", window.location.pathname);
+        showGateError(params.get("error_description") || "Sign-in was not completed.");
+        return;
+      }
+
+      // Cognito sent back an authorization code: exchange it for tokens
+      const code = params.get("code");
+      if (code) {
+        history.replaceState({}, "", window.location.pathname);
+        gateTitle.textContent = "Signing you in…";
+        gateText.textContent = "Please wait a moment.";
+        try {
+          const tokens = await exchangeCodeForTokens(code);
+          sessionStorage.setItem("ssTokens", JSON.stringify(tokens));
+          unlockSite();
+        } catch (err) {
+          showGateError(err.message);
+        }
+        return;
+      }
+
+      // Already signed in during this browser tab
+      if (sessionStorage.getItem("ssTokens")) {
+        unlockSite();
+      }
+      // Otherwise the gate stays visible with the sign-up / sign-in link
+    }
+
+    init();
   </script>
 </body>
 </html>
