@@ -47,12 +47,91 @@
     .newsletter{background:var(--wine-dark);color:#fff3e5;text-align:center;padding:65px 20px}.newsletter h2{font-size:36px;margin:0 0 10px}.newsletter p{font-size:12px;color:#ddc9b7}.newsletter form{display:flex;max-width:430px;margin:25px auto 0}.newsletter input{flex:1;min-width:0;padding:14px;border:0;outline:0}.newsletter button{border:1px solid var(--gold);background:var(--gold);color:white;padding:0 20px;font-size:10px;letter-spacing:1px}
     footer{background:#241317;color:#e9d9c8;padding:38px 28px}.footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.footer-inner p{font-size:11px;color:#bba99c}.footer-links{display:flex;gap:20px;font-size:11px}
     .toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--wine-dark);color:white;padding:13px 20px;font-size:12px;opacity:0;pointer-events:none;transition:.3s;z-index:50}.toast.show{opacity:1;transform:translate(-50%,0)}
-    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}\n    img.image-fallback{object-fit:cover;background:linear-gradient(135deg,#ead9c8,#8b3d4b)}
+    .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+    img.image-fallback{object-fit:cover;background:linear-gradient(135deg,#ead9c8,#8b3d4b)}
+
+    /* ---------- Login gate ---------- */
+    body.locked > header, body.locked > main, body.locked > footer, body.locked .announcement { display:none; }
+    .auth-gate{display:none;position:fixed;inset:0;z-index:100;background:linear-gradient(135deg,#f8f3eb,#eee2d5);align-items:center;justify-content:center;padding:20px;overflow:auto}
+    body.locked .auth-gate{display:flex}
+    .auth-card{background:#fbf8f2;width:100%;max-width:440px;padding:40px 34px;border:1px solid #e7dbce;box-shadow:0 20px 50px #3b101b1f;text-align:center}
+    .auth-card .brand-mark{margin:0 auto 14px}
+    .auth-card h2{font-size:28px;color:var(--wine-dark);margin:6px 0 6px}
+    .auth-card .lead{font-size:13px;color:var(--muted);margin:0 0 24px;line-height:1.6}
+    .auth-step{display:none;text-align:left}.auth-step.active{display:block}
+    .auth-step label{display:block;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin:14px 0 6px}
+    .auth-step input,.auth-step textarea{width:100%;padding:12px 13px;border:1px solid #d9cbbb;background:#fffaf4;font:inherit;font-size:14px;outline:none;color:var(--ink)}
+    .auth-step input:focus,.auth-step textarea:focus{border-color:var(--wine)}
+    .auth-step textarea{resize:vertical;min-height:80px}
+    .auth-btn{width:100%;margin-top:22px;padding:15px;background:var(--wine);color:white;border:1px solid var(--wine);font-size:11px;letter-spacing:1.5px;text-transform:uppercase}
+    .auth-btn:hover{background:var(--wine-dark)}
+    .auth-error{color:#9b2335;font-size:12px;min-height:18px;margin-top:12px;text-align:center}
+    .auth-note{font-size:12px;color:var(--muted);margin-top:14px;text-align:center;line-height:1.6}
+    .otp-input{text-align:center;font-size:24px !important;letter-spacing:10px;font-family:"Playfair Display",serif}
+    .link-btn{background:none;border:0;color:var(--wine);text-decoration:underline;font-size:12px;padding:0}
+    .demo-code{display:inline-block;margin-top:8px;padding:6px 10px;background:#f0e8dd;color:var(--wine-dark);font-size:12px;letter-spacing:2px}
+    .step-dots{display:flex;justify-content:center;gap:8px;margin-bottom:18px}.step-dots span{width:24px;height:3px;background:#d9cbbb}.step-dots span.on{background:var(--wine)}
+
     @media(max-width:900px){.links{gap:14px}.hero{grid-template-columns:1fr 1fr}.hero-copy{padding:55px 30px}.categories,.products{grid-template-columns:repeat(2,1fr)}.product-img{height:360px}.story{gap:30px}}
-    @media(max-width:650px){.nav{padding:12px 18px}.menu-toggle{display:block}.links{display:none;position:absolute;top:82px;left:0;right:0;background:#fbf8f2;padding:22px;flex-direction:column;border-bottom:1px solid #e9dfd2}.links.open{display:flex}.hero{grid-template-columns:1fr}.hero-copy{padding:60px 26px}.hero-photo{min-height:430px}.trust-strip{gap:15px}.trust-strip div{font-size:9px}.trust-strip strong{font-size:13px}section{padding:60px 18px}.categories{gap:10px}.category{height:230px}.category-label{left:13px;bottom:14px}.category-label h3{font-size:20px}.shop-inner{padding:0 18px}.shop-toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.products{gap:11px}.product-img{height:240px}.product-info{padding:12px}.product-info h3{font-size:16px}.price-row{align-items:flex-start;gap:8px;flex-direction:column}.story{grid-template-columns:1fr}.story-image{height:340px}.story-copy h2{font-size:35px}.newsletter h2{font-size:29px}.footer-inner{flex-direction:column}}
+    @media(max-width:650px){.nav{padding:12px 18px}.menu-toggle{display:block}.links{display:none;position:absolute;top:82px;left:0;right:0;background:#fbf8f2;padding:22px;flex-direction:column;border-bottom:1px solid #e9dfd2}.links.open{display:flex}.hero{grid-template-columns:1fr}.hero-copy{padding:60px 26px}.hero-photo{min-height:430px}.trust-strip{gap:15px}.trust-strip div{font-size:9px}.trust-strip strong{font-size:13px}section{padding:60px 18px}.categories{gap:10px}.category{height:230px}.category-label{left:13px;bottom:14px}.category-label h3{font-size:20px}.shop-inner{padding:0 18px}.shop-toolbar{align-items:flex-start;flex-direction:column}.search{width:100%}.products{gap:11px}.product-img{height:240px}.product-info{padding:12px}.product-info h3{font-size:16px}.price-row{align-items:flex-start;gap:8px;flex-direction:column}.story{grid-template-columns:1fr}.story-image{height:340px}.story-copy h2{font-size:35px}.newsletter h2{font-size:29px}.footer-inner{flex-direction:column}.auth-card{padding:30px 22px}}
   </style>
+  <script>
+    // Stay signed in for this browser tab once the OTP is verified.
+    if (sessionStorage.getItem("ssUser")) document.documentElement.classList.add("unlocked");
+  </script>
 </head>
-<body>
+<body class="locked">
+  <!-- ================= LOGIN / SIGN-UP GATE ================= -->
+  <div class="auth-gate" id="authGate">
+    <div class="auth-card">
+      <div class="brand-mark">SS</div>
+      <div class="step-dots"><span id="dot1" class="on"></span><span id="dot2"></span><span id="dot3"></span></div>
+
+      <!-- Step 1: email -->
+      <div class="auth-step active" id="step1">
+        <h2>Sign up</h2>
+        <p class="lead">Enter your email to create your account or sign in.</p>
+        <form id="emailForm" novalidate>
+          <label for="email">Email address</label>
+          <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          <button class="auth-btn" type="submit">Continue</button>
+          <div class="auth-error" id="emailError"></div>
+        </form>
+      </div>
+
+      <!-- Step 2: details -->
+      <div class="auth-step" id="step2">
+        <h2>Your details</h2>
+        <p class="lead">Tell us a little about you so we can personalise your experience.</p>
+        <form id="detailsForm" novalidate>
+          <label for="fullName">Full name</label>
+          <input id="fullName" type="text" placeholder="e.g. Priya Sharma" autocomplete="name" required>
+          <label for="age">Age</label>
+          <input id="age" type="number" min="13" max="120" placeholder="e.g. 27" required>
+          <label for="address">Address</label>
+          <textarea id="address" placeholder="House no., street, city, state, PIN code" required></textarea>
+          <button class="auth-btn" type="submit">Send verification code</button>
+          <div class="auth-error" id="detailsError"></div>
+        </form>
+      </div>
+
+      <!-- Step 3: OTP -->
+      <div class="auth-step" id="step3">
+        <h2>Verify your email</h2>
+        <p class="lead">Enter the 6-digit code sent to <strong id="otpEmail"></strong>.</p>
+        <form id="otpForm" novalidate>
+          <input id="otp" class="otp-input" type="text" inputmode="numeric" maxlength="6" placeholder="······" autocomplete="one-time-code" required>
+          <button class="auth-btn" type="submit">Verify and open store</button>
+          <div class="auth-error" id="otpError"></div>
+        </form>
+        <div class="auth-note">
+          Didn't get the code? <button class="link-btn" id="resendBtn" type="button">Resend code</button>
+          <br><span id="demoHint"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="announcement">A celebration of Indian craftsmanship · Complimentary shipping on orders above ₹2,999</div>
   <header>
     <nav class="nav">
@@ -130,6 +209,110 @@
   </main>
   <footer><div class="footer-inner"><div><div class="brand-name" style="color:#f2dfc9">SS SILK & SAREE MALL</div><p>Draped in tradition, designed for elegance.</p></div><div class="footer-links"><a href="#collections">Collections</a><a href="#shop">Shop</a><a href="#story">Our story</a><a href="#contact">Contact</a></div><p>© <span id="year"></span> SS Silk & Saree Mall. All rights reserved.</p></div></footer>
   <div class="toast" id="toast" role="status"></div>
+
   <script src="script.js"></script>
+  <script>
+    /* ---------- Sign-up / OTP flow ----------
+       DEMO ONLY: the OTP is generated in the browser and shown on screen.
+       For a real site, replace sendOtp() and checkOtp() with calls to your
+       server, which emails the code and verifies it. Never ship the code
+       to the browser in production. */
+
+    const OTP_TTL_MS = 5 * 60 * 1000; // code valid for 5 minutes
+    const user = { email: "", fullName: "", age: "", address: "" };
+    let otpCode = "";
+    let otpExpires = 0;
+
+    const $ = id => document.getElementById(id);
+    const gate = $("authGate");
+
+    function showStep(n) {
+      document.querySelectorAll(".auth-step").forEach(s => s.classList.remove("active"));
+      $("step" + n).classList.add("active");
+      [1, 2, 3].forEach(i => $("dot" + i).classList.toggle("on", i <= n));
+    }
+
+    function isValidEmail(v) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+    }
+
+    function sendOtp() {
+      otpCode = String(Math.floor(100000 + Math.random() * 900000));
+      otpExpires = Date.now() + OTP_TTL_MS;
+      $("otpEmail").textContent = user.email;
+      $("demoHint").innerHTML = 'Demo code: <span class="demo-code">' + otpCode + '</span>';
+      $("otp").value = "";
+      $("otpError").textContent = "";
+    }
+
+    function unlockSite() {
+      sessionStorage.setItem("ssUser", JSON.stringify({ email: user.email, fullName: user.fullName }));
+      document.documentElement.classList.add("unlocked");
+      document.body.classList.remove("locked");
+      gate.style.display = "none";
+    }
+
+    // Step 1: email
+    $("emailForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const email = $("email").value.trim();
+      if (!isValidEmail(email)) {
+        $("emailError").textContent = "Please enter a valid email address.";
+        return;
+      }
+      user.email = email;
+      $("emailError").textContent = "";
+      showStep(2);
+    });
+
+    // Step 2: name, age, address -> then send OTP
+    $("detailsForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = $("fullName").value.trim();
+      const age = Number($("age").value);
+      const address = $("address").value.trim();
+      let error = "";
+      if (name.length < 2) error = "Please enter your full name.";
+      else if (!Number.isInteger(age) || age < 13 || age > 120) error = "Please enter a valid age (13 or older).";
+      else if (address.length < 10) error = "Please enter your full address.";
+      if (error) {
+        $("detailsError").textContent = error;
+        return;
+      }
+      Object.assign(user, { fullName: name, age, address });
+      $("detailsError").textContent = "";
+      sendOtp();
+      showStep(3);
+      $("otp").focus();
+    });
+
+    // Step 3: verify OTP -> open the site
+    $("otpForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const entered = $("otp").value.trim();
+      if (Date.now() > otpExpires) {
+        $("otpError").textContent = "This code has expired. Please resend a new one.";
+        return;
+      }
+      if (entered !== otpCode) {
+        $("otpError").textContent = "Incorrect code. Please try again.";
+        $("otp").value = "";
+        $("otp").focus();
+        return;
+      }
+      unlockSite();
+    });
+
+    $("resendBtn").addEventListener("click", () => {
+      sendOtp();
+      $("otp").focus();
+    });
+
+    // Show the gate only if not already verified in this tab
+    if (sessionStorage.getItem("ssUser")) {
+      document.body.classList.remove("locked");
+      gate.style.display = "none";
+    }
+  </script>
 </body>
 </html>
