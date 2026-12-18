@@ -15,6 +15,21 @@ const grid = document.getElementById("productGrid");
 const searchInput = document.getElementById("searchInput");
 const toast = document.getElementById("toast");
 
+// The hero photo below was visible in your screenshot. If another image URL
+// fails, reuse this working saree photo instead of showing a broken image.
+const FALLBACK_SAREE_IMAGE =
+  "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=85";
+
+window.handleImageError = function handleImageError(image) {
+  if (image.dataset.fallbackApplied === "true") {
+    image.style.visibility = "hidden";
+    return;
+  }
+  image.dataset.fallbackApplied = "true";
+  image.classList.add("image-fallback");
+  image.src = FALLBACK_SAREE_IMAGE;
+};
+
 function money(amount) {
   return new Intl.NumberFormat("en-IN", {style:"currency", currency:"INR", maximumFractionDigits:0}).format(amount);
 }
@@ -42,7 +57,7 @@ function renderProducts() {
   grid.innerHTML = visible.map(product => `
     <article class="product">
       <div class="product-img">
-        <img src="${product.image}" alt="${product.name}" loading="lazy">
+        <img src="${product.image}" alt="${product.name}" loading="lazy" onerror="handleImageError(this)">
         <span class="tag">${product.tag}</span>
       </div>
       <div class="product-info">
